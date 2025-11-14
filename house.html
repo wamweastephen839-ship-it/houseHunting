@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">🏡 HouseHunting</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="help.html">Help</a>
+    </div>
+</nav>
+
+<!-- Centered details container -->
+<section class="house-details" id="houseDetails">
+    <!-- Filled by JavaScript -->
+</section>
+
+<script>
+// --------------------
+// HOUSE DATA (IDs)
+// --------------------
+const houses = {
+    1: {
+        title: "Modern Villa",
+        img: "images/house1.jpg",
+        location: "Kangaru",
+        price: "KES 12,000",
+        phone: "0712 345 678",
+        email: "modernvilla@househunting.co.ke",
+        description: "A beautiful and spacious modern villa located in a peaceful neighborhood with modern finishing."
+    },
+    2: {
+        title: "Cozy Apartment",
+        img: "images/house2.jpg",
+        location: "G-Town",
+        price: "KES 6,000",
+        phone: "0713 987 654",
+        email: "cozyapt@househunting.co.ke",
+        description: "A warm apartment suitable for students and young professionals."
+    },
+    3: {
+        title: "Luxury Bedsitter",
+        img: "images/house3.jpg",
+        location: "Kamiu",
+        price: "KES 5,000",
+        phone: "0721 654 321",
+        email: "luxurybedsitter@househunting.co.ke",
+        description: "A luxury bedsitter with tiled floors and secure access."
+    },
+    4: {
+        title: "Beachfront Bedsitter",
+        img: "images/house4.jpg",
+        location: "Kayole",
+        price: "KES 5,000",
+        phone: "0745 112 233",
+        email: "beachfront@househunting.co.ke",
+        description: "A stylish bedsitter offering good ventilation and peaceful environment."
+    },
+    5: {
+        title: "Urban Town One-Bedroom",
+        img: "images/house5.jpg",
+        location: "Embu Town",
+        price: "KES 10,000",
+        phone: "0734 667 890",
+        email: "urbantown@househunting.co.ke",
+        description: "A spacious one-bedroom ideal for small families or working individuals."
+    },
+    6: {
+        title: "Country Bedsitter",
+        img: "images/house6.jpg",
+        location: "Embu Town",
+        price: "KES 7,000",
+        phone: "0702 456 789",
+        email: "countrybed@househunting.co.ke",
+        description: "A calm country feel bedsitter with natural lighting and modern layout."
+    }
+};
+
+// --------------------
+// LOAD DETAILS BASED ON ID
+// --------------------
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+const house = houses[id];
+
+if (house) {
+    document.getElementById("houseDetails").innerHTML = `
+        <img src="${house.img}" alt="${house.title}">
+        <h2>${house.title}</h2>
+
+        <p><strong>📍 Location:</strong> ${house.location}</p>
+        <p><strong>💰 Price:</strong> ${house.price}</p>
+        <p><strong>📞 Contact:</strong> ${house.phone}</p>
+        <p><strong>📧 Email:</strong> ${house.email}</p>
+
+        <h3>Description</h3>
+        <p>${house.description}</p>
+
+        <button onclick="window.location.href='index.html'" class="back-btn">
+            ⬅ Back to Home
+        </button>
+    `;
+} else {
+    document.getElementById("houseDetails").innerHTML = `
+        <h2>House Not Found</h2>
+        <button onclick="window.location.href='index.html'" class="back-btn">
+            ⬅ Back to Home
+        </button>
+    `;
+}
+</script>
+
+</body>
+</html>
